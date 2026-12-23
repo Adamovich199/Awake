@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-22",
+  "platform": "android",
+  "totalMinutes": 214,
+  "dailyGoalMinutes": 240,
+  "focusScore": 82,
+  "archetype": "STEADY_FLOW",
+  "archetypeLabel": "Steady Flow",
+  "unlockCount": 38,
+  "sessionCount": 31,
+  "longestBreakMinutes": 142,
+  "firstActiveMinute": 494,
+  "peakHour": 20,
+  "deltaFromPreviousMinutes": -38,
+  "streakDaysUnderGoal": 5,
+  "hourlyMinutes": [0, 0, 0, 0, 0, 0, 0, 0, 12, 18, 14, 9, 22, 16, 11, 8, 14, 19, 15, 16, 20, 14, 6, 0],
+  "categories": [
+    { "category": "PRODUCTIVITY", "label": "Productivity", "minutes": 56, "percentage": 26 },
+    { "category": "SOCIAL", "label": "Social", "minutes": 52, "percentage": 24 },
+    { "category": "VIDEO", "label": "Video & Media", "minutes": 44, "percentage": 21 },
+    { "category": "MESSAGING", "label": "Messaging", "minutes": 38, "percentage": 18 },
+    { "category": "READING", "label": "Reading & News", "minutes": 16, "percentage": 7 },
+    { "category": "UTILITIES", "label": "Utilities", "minutes": 8, "percentage": 4 }
+  ],
+  "topApps": [
+    { "id": "com.instagram.android", "name": "Instagram", "category": "SOCIAL", "minutes": 42, "sessions": 9 },
+    { "id": "com.google.android.youtube", "name": "YouTube", "category": "VIDEO", "minutes": 38, "sessions": 4 },
+    { "id": "com.whatsapp", "name": "WhatsApp", "category": "MESSAGING", "minutes": 31, "sessions": 11 },
+    { "id": "notion.id", "name": "Notion", "category": "PRODUCTIVITY", "minutes": 29, "sessions": 3 },
+    { "id": "com.slack", "name": "Slack", "category": "PRODUCTIVITY", "minutes": 27, "sessions": 4 }
+  ],
+  "headline": "Steady Flow — 26m beneath your goal.",
+  "narrative": "You spent 38m less on glass than yesterday and left your phone resting until 8:14 AM. Your longest quiet stretch was 2h 22m.",
+  "tip": "Your brightest peak hit around 8 PM. Setting your phone to charge across the room at 9:30 PM will protect your streak."
+}

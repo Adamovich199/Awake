@@ -1,0 +1,82 @@
+name: Dayglass
+options:
+  bundleIdPrefix: app.dayglass
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+packages:
+  DayglassShared:
+    path: DayglassShared
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: "" # Set your Apple Developer Team ID in Xcode Signing & Capabilities
+
+targets:
+  DayglassApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: DayglassApp
+    dependencies:
+      - package: DayglassShared
+      - target: DayglassReportExtension
+      - target: DayglassMonitorExtension
+      - target: DayglassWidgetExtension
+    entitlements:
+      path: DayglassApp/DayglassApp.entitlements
+    info:
+      path: DayglassApp/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass
+        TARGETED_DEVICE_FAMILY: "1"
+
+  DayglassReportExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DayglassReportExtension
+    dependencies:
+      - package: DayglassShared
+    entitlements:
+      path: DayglassReportExtension/DayglassReportExtension.entitlements
+    info:
+      path: DayglassReportExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass.report-extension
+        SKIP_INSTALL: YES
+
+  DayglassMonitorExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DayglassMonitorExtension
+    dependencies:
+      - package: DayglassShared
+    entitlements:
+      path: DayglassMonitorExtension/DayglassMonitorExtension.entitlements
+    info:
+      path: DayglassMonitorExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass.monitor-extension
+        SKIP_INSTALL: YES
+
+  DayglassWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DayglassWidgetExtension
+    dependencies:
+      - package: DayglassShared
+    entitlements:
+      path: DayglassWidgetExtension/DayglassWidgetExtension.entitlements
+    info:
+      path: DayglassWidgetExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass.widget-extension
+        SKIP_INSTALL: YES

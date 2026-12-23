@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Warm amber-coral hourglass inside adaptive icon safe zone -->
+    <path
+        android:fillColor="#F5A65B"
+        android:pathData="M34,26h40v6L58,52L74,72v6H34v-6l16,-20L34,32V26z" />
+    <path
+        android:fillColor="#0D0E12"
+        android:pathData="M43,32h22L54,47L43,32z" />
+    <path
+        android:fillColor="#FF7E6B"
+        android:pathData="M42,74h24L54,59L42,74z" />
+</vector>

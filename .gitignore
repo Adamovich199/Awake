@@ -1,0 +1,29 @@
+# OS & Editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+*.iml
+.vscode/
+
+# Android / Gradle
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/**/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# iOS / Xcode / SwiftPM
+ios/.build/
+ios/*.xcodeproj/
+ios/*.xcworkspace/
+ios/DerivedData/
+*.xcuserdata
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM

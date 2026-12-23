@@ -1,0 +1,41 @@
+{
+  "brand": "Dayglass",
+  "tagline": "See your day clearly.",
+  "colors": {
+    "background": "#0D0E12",
+    "surface": "#16181F",
+    "surfaceElevated": "#1E212B",
+    "borderSubtle": "rgba(255, 255, 255, 0.08)",
+    "textPrimary": "#F4F2EE",
+    "textSecondary": "#9C9FA9",
+    "textMuted": "#6D717D",
+    "accentAmber": "#F5A65B",
+    "accentCoral": "#FF7E6B",
+    "accentSage": "#68C7A0",
+    "accentLavender": "#9B8CFF",
+    "accentSky": "#64B5F6",
+    "accentRose": "#F06A78"
+  },
+  "categories": {
+    "SOCIAL": { "label": "Social", "color": "#FF7E6B", "drainWeight": 1.0 },
+    "VIDEO": { "label": "Video & Media", "color": "#F5A65B", "drainWeight": 0.9 },
+    "GAMES": { "label": "Games", "color": "#F06A78", "drainWeight": 1.0 },
+    "MESSAGING": { "label": "Messaging", "color": "#9B8CFF", "drainWeight": 0.45 },
+    "PRODUCTIVITY": { "label": "Productivity", "color": "#68C7A0", "drainWeight": 0.0 },
+    "READING": { "label": "Reading & News", "color": "#64B5F6", "drainWeight": 0.1 },
+    "UTILITIES": { "label": "Utilities", "color": "#7E8799", "drainWeight": 0.15 },
+    "OTHER": { "label": "Other", "color": "#9C9FA9", "drainWeight": 0.5 }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32
+  },
+  "radii": {
+    "card": 24,
+    "pill": 999,
+    "inner": 16
+  }
+}
