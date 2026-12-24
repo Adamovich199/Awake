@@ -15,12 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -52,13 +46,14 @@ import app.awake.ui.screens.ReportScreen
 import app.awake.ui.screens.SettingsScreen
 import app.awake.ui.screens.TodayScreen
 import app.awake.ui.theme.AwakeColors
+import app.awake.ui.theme.AwakeIcons
 
 private enum class AwakeTab(val route: String, val label: String, val icon: ImageVector) {
-    TODAY("today", "Today", Icons.Rounded.Home),
-    APPS("apps", "Apps", Icons.Rounded.Apps),
-    REPORT("report", "Report", Icons.Rounded.AutoAwesome),
-    HISTORY("history", "History", Icons.Rounded.BarChart),
-    SETTINGS("settings", "Tune", Icons.Rounded.Tune)
+    TODAY("today", "Today", AwakeIcons.Home),
+    APPS("apps", "Apps", AwakeIcons.Apps),
+    REPORT("report", "Report", AwakeIcons.Sparkle),
+    HISTORY("history", "History", AwakeIcons.BarChart),
+    SETTINGS("settings", "Tune", AwakeIcons.Tune)
 }
 
 @Composable

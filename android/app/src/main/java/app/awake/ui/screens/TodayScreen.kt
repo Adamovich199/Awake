@@ -16,9 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Refresh
+import app.awake.ui.theme.AwakeIcons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -112,7 +110,7 @@ fun TodayScreen(
                         )
                     } else {
                         Icon(
-                            imageVector = Icons.Rounded.Refresh,
+                            imageVector = AwakeIcons.Refresh,
                             contentDescription = "Refresh usage",
                             tint = AwakeColors.TextSecondary
                         )
@@ -243,7 +241,7 @@ fun TodayScreen(
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                imageVector = Icons.Rounded.AutoAwesome,
+                                imageVector = AwakeIcons.Sparkle,
                                 contentDescription = null,
                                 tint = Color(r.archetype.accentHex),
                                 modifier = Modifier.size(16.dp)

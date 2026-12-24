@@ -16,10 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.Share
+import app.awake.ui.theme.AwakeIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -273,7 +270,7 @@ fun ReportScreen(
                 contentColor = AwakeColors.Background
             )
         ) {
-            Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(AwakeIcons.Share, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
             Text("Share Report Card", fontWeight = FontWeight.Bold)
         }
@@ -289,7 +286,7 @@ fun ReportScreen(
                     .height(48.dp),
                 shape = RoundedCornerShape(16.dp)
             ) {
-                Icon(Icons.Rounded.Code, contentDescription = null, modifier = Modifier.size(16.dp), tint = AwakeColors.TextPrimary)
+                Icon(AwakeIcons.Code, contentDescription = null, modifier = Modifier.size(16.dp), tint = AwakeColors.TextPrimary)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text("JSON", color = AwakeColors.TextPrimary, fontSize = 13.sp)
             }
@@ -300,7 +297,7 @@ fun ReportScreen(
                     .height(48.dp),
                 shape = RoundedCornerShape(16.dp)
             ) {
-                Icon(Icons.Rounded.NotificationsActive, contentDescription = null, modifier = Modifier.size(16.dp), tint = AwakeColors.Amber)
+                Icon(AwakeIcons.Bell, contentDescription = null, modifier = Modifier.size(16.dp), tint = AwakeColors.Amber)
                 Spacer(modifier = Modifier.width(6.dp))
                 Text("Test Alert", color = AwakeColors.Amber, fontSize = 13.sp)
             }

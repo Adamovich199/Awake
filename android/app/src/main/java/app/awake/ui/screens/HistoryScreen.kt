@@ -16,8 +16,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Download
+import app.awake.ui.theme.AwakeIcons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -72,7 +71,7 @@ fun HistoryScreen(
                 onClick = onExportCsv,
                 shape = RoundedCornerShape(14.dp)
             ) {
-                Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = AwakeColors.Amber)
+                Icon(AwakeIcons.Download, contentDescription = null, modifier = Modifier.size(16.dp), tint = AwakeColors.Amber)
                 Spacer(modifier = Modifier.width(4.dp))
                 Text("CSV", color = AwakeColors.Amber, fontSize = 12.sp)
             }

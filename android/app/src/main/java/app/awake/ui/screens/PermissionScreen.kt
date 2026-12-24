@@ -14,10 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoGraph
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.Schedule
+import app.awake.ui.theme.AwakeIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -60,7 +57,7 @@ fun PermissionScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.Schedule,
+                    imageVector = AwakeIcons.Schedule,
                     contentDescription = null,
                     tint = AwakeColors.Background,
                     modifier = Modifier.size(34.dp)
@@ -81,19 +78,19 @@ fun PermissionScreen(
 
             GlassCard {
                 PermissionRow(
-                    icon = Icons.Rounded.AutoGraph,
+                    icon = AwakeIcons.AutoGraph,
                     title = "Automatic per-app tracking",
                     body = "Reads real foreground sessions across every app on your phone via Android UsageStatsManager."
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 PermissionRow(
-                    icon = Icons.Rounded.Schedule,
+                    icon = AwakeIcons.Schedule,
                     title = "Sweet evening daily reports",
                     body = "Delivers your Focus Score, archetype, peak hour, and a gentle tip every night."
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 PermissionRow(
-                    icon = Icons.Rounded.Lock,
+                    icon = AwakeIcons.Lock,
                     title = "100% private on your phone",
                     body = "Your app history never leaves this device. Stored locally in SQLite."
                 )
