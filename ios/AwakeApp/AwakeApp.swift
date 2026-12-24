@@ -3,18 +3,13 @@ import AwakeShared
 
 @main
 struct AwakeApp: App {
-    @StateObject private var screenTimeManager = ScreenTimeManager()
-    @StateObject private var shieldManager = FocusShieldManager()
+    @StateObject private var store = AwakeDemoStore()
 
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environmentObject(screenTimeManager)
-                .environmentObject(shieldManager)
+                .environmentObject(store)
                 .preferredColorScheme(.dark)
-                .onAppear {
-                    screenTimeManager.refreshStatus()
-                }
         }
     }
 }

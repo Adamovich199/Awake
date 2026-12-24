@@ -2,11 +2,11 @@ import SwiftUI
 import AwakeShared
 
 struct HistoryView: View {
-    @EnvironmentObject private var manager: ScreenTimeManager
+    @EnvironmentObject private var store: AwakeDemoStore
 
     var body: some View {
-        let reports = manager.history
-        let goal = manager.preferences.dailyGoalMinutes
+        let reports = store.history
+        let goal = store.preferences.dailyGoalMinutes
         let avg = reports.isEmpty ? 0 : reports.map(\.totalMinutes).reduce(0, +) / reports.count
         let avgScore = reports.isEmpty ? 0 : reports.map(\.focusScore).reduce(0, +) / reports.count
         let maxVal = max(goal, reports.map(\.totalMinutes).max() ?? goal)

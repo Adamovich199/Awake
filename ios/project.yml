@@ -1,6 +1,6 @@
 name: Awake
 options:
-  bundleIdPrefix: app.awake
+  bundleIdPrefix: app.awake.demo
   deploymentTarget:
     iOS: "16.0"
   xcodeVersion: "15.4"
@@ -11,7 +11,6 @@ packages:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    DEVELOPMENT_TEAM: "" # Set your Apple Developer Team ID in Xcode Signing & Capabilities
 
 targets:
   AwakeApp:
@@ -21,62 +20,10 @@ targets:
       - path: AwakeApp
     dependencies:
       - package: AwakeShared
-      - target: AwakeReportExtension
-      - target: AwakeMonitorExtension
-      - target: AwakeWidgetExtension
-    entitlements:
-      path: AwakeApp/AwakeApp.entitlements
     info:
       path: AwakeApp/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.awake
+        PRODUCT_BUNDLE_IDENTIFIER: app.awake.demo
         TARGETED_DEVICE_FAMILY: "1"
-
-  AwakeReportExtension:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: AwakeReportExtension
-    dependencies:
-      - package: AwakeShared
-    entitlements:
-      path: AwakeReportExtension/AwakeReportExtension.entitlements
-    info:
-      path: AwakeReportExtension/Info.plist
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.awake.report-extension
-        SKIP_INSTALL: YES
-
-  AwakeMonitorExtension:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: AwakeMonitorExtension
-    dependencies:
-      - package: AwakeShared
-    entitlements:
-      path: AwakeMonitorExtension/AwakeMonitorExtension.entitlements
-    info:
-      path: AwakeMonitorExtension/Info.plist
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.awake.monitor-extension
-        SKIP_INSTALL: YES
-
-  AwakeWidgetExtension:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: AwakeWidgetExtension
-    dependencies:
-      - package: AwakeShared
-    entitlements:
-      path: AwakeWidgetExtension/AwakeWidgetExtension.entitlements
-    info:
-      path: AwakeWidgetExtension/Info.plist
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.awake.widget-extension
-        SKIP_INSTALL: YES
+        CODE_SIGN_STYLE: Automatic

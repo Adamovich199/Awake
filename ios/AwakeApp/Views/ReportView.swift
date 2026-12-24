@@ -2,20 +2,17 @@ import SwiftUI
 import AwakeShared
 
 struct ReportView: View {
-    @EnvironmentObject private var manager: ScreenTimeManager
-
-    private var report: DailyReport {
-        AwakeSampleData.sampleReport(goalMinutes: manager.preferences.dailyGoalMinutes)
-    }
+    @EnvironmentObject private var store: AwakeDemoStore
 
     var body: some View {
+        let report = store.currentReport
+
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Daily Report")
                     .font(.title2.weight(.bold))
                     .foregroundColor(AwakeColors.textPrimary)
 
-                // Signature Report Card
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(alignment: .top) {
                         VStack(alignment: .leading, spacing: 4) {
@@ -77,24 +74,22 @@ struct ReportView: View {
                         .foregroundColor(AwakeColors.textPrimary)
                 }
 
-                if !manager.milestones.isEmpty {
-                    GlassCard {
-                        Text("TODAY'S BACKGROUND MILESTONES")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundColor(AwakeColors.sage)
-                            .padding(.bottom, 8)
-                        ForEach(manager.milestones.prefix(5)) { m in
-                            HStack {
-                                Text(m.label)
-                                    .font(.subheadline)
-                                    .foregroundColor(AwakeColors.textPrimary)
-                                Spacer()
-                                Text(AwakeFormatters.formatMinutes(m.thresholdMinutes))
-                                    .font(.caption.weight(.semibold))
-                                    .foregroundColor(AwakeColors.amber)
-                            }
-                            .padding(.vertical, 4)
+                GlassCard {
+                    Text("Top Time Sinks")
+                        .font(.headline)
+                        .foregroundColor(AwakeColors.textPrimary)
+                        .padding(.bottom, 8)
+                    ForEach(Array(report.topApps.enumerated()), id: \.element.id) { idx, app in
+                        HStack {
+                            Text("\(idx + 1). \(app.appName)")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundColor(AwakeColors.textPrimary)
+                            Spacer()
+                            Text(AwakeFormatters.formatMinutes(app.durationMinutes))
+                                .font(.subheadline.weight(.bold))
+                                .foregroundColor(Color(hex: app.category.hexColor))
                         }
+                        .padding(.vertical, 4)
                     }
                 }
 

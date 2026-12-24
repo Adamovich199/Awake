@@ -1,14 +1,13 @@
 import SwiftUI
-import FamilyControls
+import UserNotifications
 import AwakeShared
 
 struct SettingsView: View {
-    @EnvironmentObject private var manager: ScreenTimeManager
-    @EnvironmentObject private var shieldManager: FocusShieldManager
+    @EnvironmentObject private var store: AwakeDemoStore
     @State private var goalMinutes: Double = 240
     @State private var reportHour: Double = 21
     @State private var reportsEnabled: Bool = true
-    @State private var showingPicker: Bool = false
+    @State private var alertStatus: String?
 
     var body: some View {
         ScrollView {
@@ -31,61 +30,9 @@ struct SettingsView: View {
                         save()
                     }
                     .tint(AwakeColors.amber)
-                    Text("Updates your Screen Time monitoring milestones (50%, 80%, 100%, 125%).")
+                    Text("Updates your live Focus Score, ring goal, and Daily Report card.")
                         .font(.caption)
                         .foregroundColor(AwakeColors.textSecondary)
-                }
-
-                // Focus Shield (ManagedSettingsStore + FamilyActivityPicker)
-                GlassCard {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Focus Shield")
-                                .font(.headline)
-                                .foregroundColor(AwakeColors.textPrimary)
-                            Text(shieldManager.selectedCountLabel)
-                                .font(.caption)
-                                .foregroundColor(shieldManager.isShieldActive ? AwakeColors.sage : AwakeColors.textSecondary)
-                        }
-                        Spacer()
-                        Button("Choose Apps") {
-                            showingPicker = true
-                        }
-                        .font(.caption.weight(.semibold))
-                        .foregroundColor(AwakeColors.amber)
-                    }
-
-                    if shieldManager.isShieldActive {
-                        Button {
-                            shieldManager.clearShield()
-                        } label: {
-                            Text("End Focus Shield")
-                                .font(.subheadline.weight(.semibold))
-                                .foregroundColor(AwakeColors.rose)
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 42)
-                                .background(AwakeColors.surfaceElevated)
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        }
-                        .padding(.top, 10)
-                    } else {
-                        HStack(spacing: 8) {
-                            ForEach([25, 45, 60], id: \.self) { mins in
-                                Button {
-                                    shieldManager.startFocusPause(minutes: mins)
-                                } label: {
-                                    Text("\(mins)m Pause")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundColor(AwakeColors.amber)
-                                        .frame(maxWidth: .infinity)
-                                        .frame(height: 38)
-                                        .background(AwakeColors.surfaceElevated)
-                                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                }
-                            }
-                        }
-                        .padding(.top, 10)
-                    }
                 }
 
                 GlassCard {
@@ -94,7 +41,7 @@ struct SettingsView: View {
                             Text("Nightly Report Digest")
                                 .font(.headline)
                                 .foregroundColor(AwakeColors.textPrimary)
-                            Text("Scheduled local reminder at your preferred time.")
+                            Text("Real iOS local notification at your chosen evening time.")
                                 .font(.caption)
                                 .foregroundColor(AwakeColors.textSecondary)
                         }
@@ -119,11 +66,17 @@ struct SettingsView: View {
                     .tint(AwakeColors.amber)
 
                     Button {
-                        NotificationScheduler.sendTestDigest(
-                            report: AwakeSampleData.sampleReport(goalMinutes: Int(goalMinutes))
-                        )
+                        Task {
+                            let granted = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+                            if granted {
+                                NotificationScheduler.sendTestDigest(report: store.currentReport)
+                                alertStatus = "Sent! Check your notification banner."
+                            } else {
+                                alertStatus = "Enable notifications for Awake in iPhone Settings."
+                            }
+                        }
                     } label: {
-                        Text("Send preview notification now")
+                        Text("Send test notification now")
                             .font(.subheadline.weight(.semibold))
                             .foregroundColor(AwakeColors.amber)
                             .frame(maxWidth: .infinity)
@@ -132,24 +85,21 @@ struct SettingsView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
                     .padding(.top, 10)
+
+                    if let status = alertStatus {
+                        Text(status)
+                            .font(.caption)
+                            .foregroundColor(AwakeColors.sage)
+                            .padding(.top, 6)
+                    }
                 }
 
                 GlassCard {
-                    Text("Home Screen Widget")
-                        .font(.headline)
-                        .foregroundColor(AwakeColors.textPrimary)
-                        .padding(.bottom, 4)
-                    Text("Long-press your iPhone Home Screen → tap + → search Awake Summary for small and medium live arc widgets.")
-                        .font(.caption)
-                        .foregroundColor(AwakeColors.textSecondary)
-                }
-
-                GlassCard {
-                    Text("Screen Time Privacy")
+                    Text("About This Free-ID Build")
                         .font(.headline)
                         .foregroundColor(AwakeColors.textPrimary)
                         .padding(.bottom, 6)
-                    Text("Awake uses Apple's official FamilyControls & DeviceActivity frameworks. Individual app names remain strictly inside Apple's sandboxed report extension.")
+                    Text("This `free-demo` branch runs on a free Apple ID (Personal Team) without requiring paid Family Controls or App Group entitlements. Automatic per-app Screen Time tracking lives on the `main` branch when you're ready for a paid Apple Developer Program account.")
                         .font(.caption)
                         .foregroundColor(AwakeColors.textSecondary)
                 }
@@ -158,22 +108,18 @@ struct SettingsView: View {
             .padding(.vertical, 16)
         }
         .background(AwakeColors.background.ignoresSafeArea())
-        .familyActivityPicker(isPresented: $showingPicker, selection: $shieldManager.selection)
-        .onChange(of: shieldManager.selection) { newSelection in
-            shieldManager.saveSelection(newSelection)
-        }
         .onAppear {
-            goalMinutes = Double(manager.preferences.dailyGoalMinutes)
-            reportHour = Double(manager.preferences.reportHour)
-            reportsEnabled = manager.preferences.dailyReportEnabled
+            goalMinutes = Double(store.preferences.dailyGoalMinutes)
+            reportHour = Double(store.preferences.reportHour)
+            reportsEnabled = store.preferences.dailyReportEnabled
         }
     }
 
     private func save() {
-        var updated = manager.preferences
+        var updated = store.preferences
         updated.dailyGoalMinutes = Int(goalMinutes)
         updated.reportHour = Int(reportHour)
         updated.dailyReportEnabled = reportsEnabled
-        manager.updatePreferences(updated)
+        store.updatePreferences(updated)
     }
 }
