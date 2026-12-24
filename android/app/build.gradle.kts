@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "app.dayglass"
+    namespace = "app.awake"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.dayglass"
+        applicationId = "app.awake"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

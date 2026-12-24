@@ -1,12 +1,12 @@
-name: Dayglass
+name: Awake
 options:
-  bundleIdPrefix: app.dayglass
+  bundleIdPrefix: app.awake
   deploymentTarget:
     iOS: "16.0"
   xcodeVersion: "15.4"
 packages:
-  DayglassShared:
-    path: DayglassShared
+  AwakeShared:
+    path: AwakeShared
 
 settings:
   base:
@@ -14,69 +14,69 @@ settings:
     DEVELOPMENT_TEAM: "" # Set your Apple Developer Team ID in Xcode Signing & Capabilities
 
 targets:
-  DayglassApp:
+  AwakeApp:
     type: application
     platform: iOS
     sources:
-      - path: DayglassApp
+      - path: AwakeApp
     dependencies:
-      - package: DayglassShared
-      - target: DayglassReportExtension
-      - target: DayglassMonitorExtension
-      - target: DayglassWidgetExtension
+      - package: AwakeShared
+      - target: AwakeReportExtension
+      - target: AwakeMonitorExtension
+      - target: AwakeWidgetExtension
     entitlements:
-      path: DayglassApp/DayglassApp.entitlements
+      path: AwakeApp/AwakeApp.entitlements
     info:
-      path: DayglassApp/Info.plist
+      path: AwakeApp/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass
+        PRODUCT_BUNDLE_IDENTIFIER: app.awake
         TARGETED_DEVICE_FAMILY: "1"
 
-  DayglassReportExtension:
+  AwakeReportExtension:
     type: app-extension
     platform: iOS
     sources:
-      - path: DayglassReportExtension
+      - path: AwakeReportExtension
     dependencies:
-      - package: DayglassShared
+      - package: AwakeShared
     entitlements:
-      path: DayglassReportExtension/DayglassReportExtension.entitlements
+      path: AwakeReportExtension/AwakeReportExtension.entitlements
     info:
-      path: DayglassReportExtension/Info.plist
+      path: AwakeReportExtension/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass.report-extension
+        PRODUCT_BUNDLE_IDENTIFIER: app.awake.report-extension
         SKIP_INSTALL: YES
 
-  DayglassMonitorExtension:
+  AwakeMonitorExtension:
     type: app-extension
     platform: iOS
     sources:
-      - path: DayglassMonitorExtension
+      - path: AwakeMonitorExtension
     dependencies:
-      - package: DayglassShared
+      - package: AwakeShared
     entitlements:
-      path: DayglassMonitorExtension/DayglassMonitorExtension.entitlements
+      path: AwakeMonitorExtension/AwakeMonitorExtension.entitlements
     info:
-      path: DayglassMonitorExtension/Info.plist
+      path: AwakeMonitorExtension/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass.monitor-extension
+        PRODUCT_BUNDLE_IDENTIFIER: app.awake.monitor-extension
         SKIP_INSTALL: YES
 
-  DayglassWidgetExtension:
+  AwakeWidgetExtension:
     type: app-extension
     platform: iOS
     sources:
-      - path: DayglassWidgetExtension
+      - path: AwakeWidgetExtension
     dependencies:
-      - package: DayglassShared
+      - package: AwakeShared
     entitlements:
-      path: DayglassWidgetExtension/DayglassWidgetExtension.entitlements
+      path: AwakeWidgetExtension/AwakeWidgetExtension.entitlements
     info:
-      path: DayglassWidgetExtension/Info.plist
+      path: AwakeWidgetExtension/Info.plist
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.dayglass.widget-extension
+        PRODUCT_BUNDLE_IDENTIFIER: app.awake.widget-extension
         SKIP_INSTALL: YES

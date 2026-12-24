@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Dayglass"
+rootProject.name = "Awake"
 include(":app")

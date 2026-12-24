@@ -1,2 +1,2 @@
-# Dayglass ProGuard / R8 rules
--keepclassmembers class app.dayglass.data.model.** { *; }
+# Awake ProGuard / R8 rules
+-keepclassmembers class app.awake.data.model.** { *; }

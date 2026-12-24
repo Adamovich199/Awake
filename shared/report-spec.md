@@ -1,4 +1,4 @@
-# Dayglass Daily Report Specification (v1.0)
+# Awake Daily Report Specification (v1.0)
 
 Both the native Android app (Kotlin) and the native iOS app (Swift) implement this identical scoring model, archetype classification, and JSON report schema.
 
